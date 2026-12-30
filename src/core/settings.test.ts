@@ -67,6 +67,13 @@ describe('settings', () => {
     expect(sanitizeSettings({ view: 'banana' }).view).toBe('frog');
   });
 
+  it('frog style defaults to storybook, accepts the experiments, rejects junk', () => {
+    expect(sanitizeSettings({}).frogStyle).toBe('storybook');
+    expect(sanitizeSettings({ frogStyle: 'three' }).frogStyle).toBe('three');
+    expect(sanitizeSettings({ frogStyle: 'rive' }).frogStyle).toBe('rive');
+    expect(sanitizeSettings({ frogStyle: 'claymation' }).frogStyle).toBe('storybook');
+  });
+
   it('loading a preset keeps the current view and keep-awake choice', () => {
     const current = { ...DEFAULT_SETTINGS, view: 'minimal' as const, keepAwake: true };
     const loaded = applyPreset(current, STARTER_PRESETS[1].settings);
