@@ -20,15 +20,6 @@ export const CLICK_SOUNDS: { id: ClickSound; label: string }[] = [
 export type ConductorView = 'frog' | 'minimal';
 export const CONDUCTOR_VIEWS: ConductorView[] = ['frog', 'minimal'];
 
-/** How the frog is drawn. Experiments while we pick an art direction. */
-export type FrogStyle = 'classic' | 'storybook' | 'rive' | 'three';
-export const FROG_STYLES: { id: FrogStyle; label: string; hint: string }[] = [
-  { id: 'storybook', label: 'Storybook', hint: 'Hand-inked SVG' },
-  { id: 'rive', label: 'Rive', hint: 'Rive runtime, file generated in code' },
-  { id: 'three', label: '3D', hint: 'Three.js, toon shaded' },
-  { id: 'classic', label: 'Classic', hint: 'The original sketch' },
-];
-
 export interface PracticeSettings {
   version: 1;
   timeSignature: string;
@@ -44,8 +35,6 @@ export interface PracticeSettings {
   keepAwake: boolean;
   /** The animated frog, or just the baton tip on the beat pattern. */
   view: ConductorView;
-  /** Which frog art to draw. */
-  frogStyle: FrogStyle;
   /** Glow around the screen edges on every downbeat. */
   downbeatFlash: boolean;
 }
@@ -80,7 +69,6 @@ export const DEFAULT_SETTINGS: PracticeSettings = {
   showGuide: true,
   keepAwake: false,
   view: 'frog',
-  frogStyle: 'storybook',
   downbeatFlash: true,
 };
 
@@ -175,7 +163,6 @@ export function sanitizeSettings(raw: unknown): PracticeSettings {
     showGuide: bool(r.showGuide, d.showGuide),
     keepAwake: bool(r.keepAwake, d.keepAwake),
     view: oneOf(r.view, CONDUCTOR_VIEWS, d.view),
-    frogStyle: oneOf(r.frogStyle, FROG_STYLES.map((f) => f.id), d.frogStyle),
     downbeatFlash: bool(r.downbeatFlash, d.downbeatFlash),
   };
 }
@@ -227,7 +214,7 @@ export const STARTER_PRESETS: Preset[] = [
  * stay as they are: a preset is about what you practise, not how the screen looks.
  */
 export function applyPreset(current: PracticeSettings, preset: PracticeSettings): PracticeSettings {
-  return { ...structuredClone(preset), view: current.view, frogStyle: current.frogStyle, keepAwake: current.keepAwake, downbeatFlash: current.downbeatFlash };
+  return { ...structuredClone(preset), view: current.view, keepAwake: current.keepAwake, downbeatFlash: current.downbeatFlash };
 }
 
 /** A short human summary, e.g. "3/4 · ♩ = 132 · random 1–5 s · in on 3". */

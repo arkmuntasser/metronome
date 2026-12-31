@@ -29,8 +29,8 @@ import {
   WebGLRenderer,
 } from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import type { Point } from '../../../core';
-import type { FrogPose } from '../rig';
+import type { Point } from '../../../src/core';
+import type { FrogPose } from '../../../src/ui/frog/rig';
 
 /**
  * A toon-shaded 3D frog conductor, modelled entirely in code from primitives (no Blender file):

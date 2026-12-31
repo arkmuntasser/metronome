@@ -14,7 +14,7 @@ import {
 import { AudioEngine } from './audio/engine';
 import { BatonView } from './ui/BatonView';
 import { DownbeatPulse } from './ui/DownbeatPulse';
-import { FrogStage } from './ui/frog/FrogStage';
+import { Frog } from './ui/frog/Frog';
 import { SettingsSheet } from './ui/SettingsSheet';
 import { TempoControl } from './ui/TempoControl';
 import { tempoUnitLabel } from './ui/format';
@@ -199,7 +199,7 @@ export default function App() {
       <main className="stage-area">
         <div className="stage" onClick={() => void toggle()} aria-hidden="true">
           {settings.view === 'frog' ? (
-            <FrogStage style={settings.frogStyle} beatsPerBar={meter.grouping.length} showGuide={settings.showGuide} getState={getState} onStateChange={setLive} />
+            <Frog beatsPerBar={meter.grouping.length} showGuide={settings.showGuide} getState={getState} onStateChange={setLive} />
           ) : (
             <BatonView beatsPerBar={meter.grouping.length} showGuide={settings.showGuide} getState={getState} onStateChange={setLive} />
           )}

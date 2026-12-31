@@ -9,7 +9,7 @@
  * eyes, hat) is driven by the rig at runtime, by node name.
  */
 import { renderToStaticMarkup } from 'react-dom/server';
-import { StorybookFrog } from '../../src/ui/frog/StorybookFrog';
+import { StorybookFrog } from '../frogs/StorybookFrog';
 import { type AnimationSpec, type CompileResult, compileSvg } from './svg-to-riv';
 
 const ROTATION = 15; // Rive property key: TransformComponent.rotation (radians)

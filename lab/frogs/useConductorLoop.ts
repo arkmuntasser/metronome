@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
-import type { SessionState } from '../../core';
-import { type FrogPose, poseFor } from './rig';
+import type { SessionState } from '../../src/core';
+import { type FrogPose, poseFor } from '../../src/ui/frog/rig';
 
 /**
  * The per-frame loop every frog renderer shares: read the session at the audio clock,

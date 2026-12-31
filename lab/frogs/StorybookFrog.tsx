@@ -1,6 +1,6 @@
 import { type ReactNode, useId, useMemo, useRef } from 'react';
-import { type Point, batonInBar, patternFor } from '../../core';
-import { RIG, toArt } from './rig';
+import { type Point, batonInBar, patternFor } from '../../src/core';
+import { RIG, toArt } from '../../src/ui/frog/rig';
 import { type FrogViewProps, useConductorLoop } from './useConductorLoop';
 
 /**
@@ -161,7 +161,7 @@ function usePaperGrain(): string {
 
 export function StorybookFrog({ beatsPerBar, showGuide, getState, onStateChange }: FrogViewProps) {
   const els = useRef<Record<string, SVGElement | null>>({});
-  // A moving part. `data-rive` / `data-pivot` let scripts/rive/build-frog.tsx compile this same
+  // A moving part. `data-rive` / `data-pivot` let lab/rive/build-frog.tsx compile this same
   // drawing into a Rive file, with each moving part as a named node rotating/scaling about its pivot.
   const part = (name: string, pivot?: string) => ({
     ref: (el: SVGElement | null) => {
