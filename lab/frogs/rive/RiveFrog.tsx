@@ -1,13 +1,13 @@
 import RiveCanvas, { type Artboard, type File, type LinearAnimationInstance, type Node, type RiveCanvas as Rive, type WrappedRenderer } from '@rive-app/canvas-advanced';
 import wasmUrl from '@rive-app/canvas-advanced/rive.wasm?url';
 import { useEffect, useMemo, useRef } from 'react';
-import { type Point, batonInBar, patternFor } from '../../../core';
-import { RIG, toArt } from '../rig';
+import { type Point, batonInBar, patternFor } from '../../../src/core';
+import { RIG, toArt } from '../../../src/ui/frog/rig';
 import { type FrogViewProps, useConductorLoop } from '../useConductorLoop';
 
 /**
- * The Rive frog. `public/frog.riv` is generated from the storybook SVG by
- * `scripts/rive/build-frog.tsx` (no Rive editor involved), and played with Rive's own runtime
+ * The Rive frog. `lab/public/frog.riv` is generated from the storybook SVG by
+ * `lab/rive/build-frog.tsx` (no Rive editor involved), and played with Rive's own runtime
  * (the same engine the iOS app would use). The file's "idle" timeline plays on its own; the
  * parts that follow the music are named nodes this component moves every frame from the rig.
  */

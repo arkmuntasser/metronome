@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error plain JS module
-import { RiveFile, TYPE, parseSvgPath } from '../../../../scripts/rive/riv.mjs';
-import { buildFrogRiv } from '../../../../scripts/rive/frog-riv';
+import { RiveFile, TYPE, parseSvgPath } from './riv.mjs';
+import { buildFrogRiv } from './frog-riv';
 
 describe('Rive writer', () => {
   it('writes the RIVE header, runtime version 7', () => {
@@ -33,8 +33,8 @@ describe('Rive writer', () => {
     expect(TYPE.Node).toBe(2);
   });
 
-  it('public/frog.riv is up to date with the storybook art (run `npm run build:rive`)', () => {
-    const committed = new Uint8Array(readFileSync(new URL('../../../../public/frog.riv', import.meta.url)));
+  it('lab/public/frog.riv is up to date with the storybook art (run `npm run lab:rive`)', () => {
+    const committed = new Uint8Array(readFileSync(new URL('../public/frog.riv', import.meta.url)));
     expect(Buffer.from(buildFrogRiv().bytes).equals(Buffer.from(committed))).toBe(true);
   });
 });

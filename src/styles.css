@@ -247,16 +247,3 @@ fieldset.plain { border: none; margin: 0; padding: 0; min-width: 0; }
   background: radial-gradient(ellipse at center, transparent 55%, rgba(var(--pulse), 0.18) 100%);
   will-change: opacity;
 }
-
-/* Frog style picker (Settings › Display) */
-.style-picker { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.style-picker button {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; text-align: left;
-  padding: 10px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; font: inherit;
-}
-.style-picker button small { color: var(--muted); font-size: 0.78rem; }
-.style-picker button[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
-
-/* Canvas-based frogs (3D, Rive): the canvas fills the box, an SVG layer on top draws guide/trail/flash. */
-.frog-canvas { position: relative; aspect-ratio: 400 / 460; margin: 0 auto; }
-.frog-canvas > canvas, .frog-canvas > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }

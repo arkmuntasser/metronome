@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { type Point, batonInBar, patternFor } from '../../../core';
-import { RIG, toArt } from '../rig';
+import { type Point, batonInBar, patternFor } from '../../../src/core';
+import { RIG, toArt } from '../../../src/ui/frog/rig';
 import { type FrogViewProps, useConductorLoop } from '../useConductorLoop';
 import { type FrogScene, createFrogScene } from './scene';
 

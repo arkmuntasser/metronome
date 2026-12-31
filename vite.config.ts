@@ -7,13 +7,11 @@ const base = process.env.BASE_PATH ?? (process.env.GITHUB_ACTIONS ? '/metronome/
 
 export default defineConfig({
   base,
-  // The 3D frog's chunk (Three.js) is big, but only loads when that style is picked.
-  build: { chunkSizeWarningLimit: 700 },
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icon.svg', 'apple-touch-icon.png', 'frog.riv'],
+      includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Maestro Frog',
         short_name: 'Maestro Frog',
@@ -31,6 +29,6 @@ export default defineConfig({
     }),
   ],
   test: {
-    include: ['src/**/*.test.ts'],
+    include: ['src/**/*.test.ts', 'lab/**/*.test.ts'],
   },
 });

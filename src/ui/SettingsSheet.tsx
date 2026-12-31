@@ -6,7 +6,6 @@ import {
   type StartMode,
   type Subdivision,
   CLICK_SOUNDS,
-  FROG_STYLES,
   MAX_HOLD_SECONDS,
   TIME_SIGNATURE_PRESETS,
   describeSettings,
@@ -354,19 +353,6 @@ export function SettingsSheet(p: Props) {
               </button>
             </div>
           </div>
-          {s.view === 'frog' && (
-            <div className="field">
-              <span>Frog style</span>
-              <div className="style-picker" role="group" aria-label="Frog style">
-                {FROG_STYLES.map((f) => (
-                  <button key={f.id} type="button" aria-pressed={s.frogStyle === f.id} onClick={() => update((x) => ({ ...x, frogStyle: f.id }))}>
-                    <strong>{f.label}</strong>
-                    <small>{f.hint}</small>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
           <Toggle
             label="Pulse the screen on beat 1"
             hint="The screen edges glow on every downbeat, so you can catch it out of the corner of your eye."

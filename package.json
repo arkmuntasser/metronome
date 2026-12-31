@@ -9,20 +9,21 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "build:rive": "tsx scripts/rive/build-frog.tsx"
+    "lab": "vite --config lab/vite.config.ts",
+    "lab:rive": "tsx lab/rive/build-frog.tsx"
   },
   "dependencies": {
-    "@rive-app/canvas-advanced": "^2.37.3",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "three": "^0.188.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@rive-app/canvas-advanced": "^2.37.3",
     "@types/node": "^26.6.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.3.0",
+    "three": "^0.188.0",
     "tsx": "^4.23.18",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",

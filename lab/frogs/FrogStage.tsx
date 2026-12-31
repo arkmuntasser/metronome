@@ -1,7 +1,7 @@
 import { Component, type ReactNode, Suspense, lazy } from 'react';
-import type { FrogStyle } from '../../core';
-import { BatonView } from '../BatonView';
-import { Frog } from './Frog';
+import type { FrogStyle } from './styles';
+import { BatonView } from '../../src/ui/BatonView';
+import { Frog } from '../../src/ui/frog/Frog';
 import { StorybookFrog } from './StorybookFrog';
 import type { FrogViewProps } from './useConductorLoop';
 
